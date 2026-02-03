@@ -1,0 +1,833 @@
+/* ============================================
+   CSS CUSTOM PROPERTIES - DARKER THEME COLORS
+   ============================================ */
+:root {
+  --purple-black: #000000;
+  --purple-900: #1a0026;
+  --purple-800: #2d003d;
+  --purple-700: #400054;
+  --purple-600: #53006b;
+  --purple-500: #660082;
+  --input-bg: transparent;
+  --option-bg: transparent;
+}
+
+/* ============================================
+   GLOBAL BASE STYLES
+   ============================================ */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--purple-black) 0%,
+    var(--purple-900) 20%,
+    var(--purple-800) 50%,
+    var(--purple-700) 75%,
+    var(--purple-900) 100%
+  );
+  color: white;
+  padding-top: env(safe-area-inset-top);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.bg-app-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--purple-black) 0%,
+    var(--purple-900) 20%,
+    var(--purple-800) 50%,
+    var(--purple-700) 75%,
+    var(--purple-900) 100%
+  );
+}
+
+.glass-card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   NAVBAR STYLING
+   ============================================ */
+.navbar {
+  /* EventSphere-style dark purple glass navbar */
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(26, 0, 38, 0.85) 35%,
+    rgba(45, 0, 61, 0.85) 70%,
+    rgba(26, 0, 38, 0.85) 100%
+  ) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: white !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: white !important;
+}
+
+/* Active nav state + icons */
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link.show {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  position: relative;
+}
+
+.navbar-dark .navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple-500), var(--purple-700));
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+.navbar .fas,
+.navbar .far,
+.navbar .fab {
+  color: var(--purple-500);
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+.card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(0, 0, 0, 0.5);
+  transition: all 0.3s;
+  color: white;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 2rem 0 rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.card-body {
+  color: white;
+}
+
+.card-footer {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.product-card {
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple-700) 0%, var(--purple-500) 100%);
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--purple-800) 0%, var(--purple-600) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 0, 130, 0.4);
+  color: white;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.btn-outline-primary {
+  border-color: var(--purple-500);
+  color: var(--purple-500);
+}
+
+.btn-outline-primary:hover {
+  background: var(--purple-500);
+  border-color: var(--purple-500);
+  color: white;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: white;
+}
+
+.btn-outline-secondary {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Make all Bootstrap “status” buttons match purple theme */
+.btn-success,
+.btn-info,
+.btn-warning {
+  background: linear-gradient(135deg, var(--purple-700) 0%, var(--purple-500) 100%) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-success:hover,
+.btn-info:hover,
+.btn-warning:hover {
+  background: linear-gradient(135deg, var(--purple-800) 0%, var(--purple-600) 100%) !important;
+  box-shadow: 0 4px 12px rgba(102, 0, 130, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: rgba(220, 53, 69, 0.2) !important;
+  border: 1px solid rgba(220, 53, 69, 0.35) !important;
+  color: #ff6b7a !important;
+}
+
+.btn-danger:hover {
+  background: rgba(220, 53, 69, 0.35) !important;
+  color: #fff !important;
+}
+
+/* ============================================
+   FORM INPUT STYLING - TRANSPARENT BACKGROUNDS
+   ============================================ */
+input, select, textarea {
+  background-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  background-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+  border-color: var(--purple-500) !important;
+  box-shadow: 0 0 0 0.2rem rgba(102, 0, 130, 0.25) !important;
+  outline: none !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.3) inset !important;
+  -webkit-text-fill-color: white !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* All input types - force transparency */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="file"],
+select,
+textarea,
+input {
+  background-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-clip: padding-box !important;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1;
+}
+
+/* Date/Time Picker Styling */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.85);
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit,
+input[type="datetime-local"]::-webkit-datetime-edit {
+  color: #ffffff;
+  background-color: transparent;
+}
+
+/* ============================================
+   SELECT DROPDOWN STYLING
+   ============================================ */
+select {
+  color-scheme: dark;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+select option {
+  background-color: #1a0026 !important;
+  background: #1a0026 !important;
+  color: #ffffff !important;
+}
+
+select option:checked,
+select option:hover,
+select option:focus,
+select option:active,
+select option:selected {
+  background-color: #2d003d !important;
+  background: #2d003d !important;
+  color: #ffffff !important;
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+.table {
+  color: white;
+}
+
+.table th {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border-top: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table-light {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.table-light th {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  color: white;
+}
+
+/* ============================================
+   BADGE STYLES
+   ============================================ */
+.badge {
+  padding: 0.5em 0.75em;
+}
+
+.bg-info {
+  background-color: var(--purple-600) !important;
+}
+
+.bg-success {
+  background-color: #28a745 !important;
+}
+
+.bg-warning {
+  background-color: #ffc107 !important;
+  color: #000 !important;
+}
+
+.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.bg-primary {
+  background-color: var(--purple-500) !important;
+}
+
+/* ============================================
+   ICON + TEXT COLOR OVERRIDES (purple theme)
+   ============================================ */
+/* Bootstrap utility classes used for icons (text-primary/text-success/etc.) */
+.text-primary,
+.text-info,
+.text-success,
+.text-warning {
+  color: var(--purple-500) !important;
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* FontAwesome icons overall */
+.fas,
+.far,
+.fab {
+  color: var(--purple-500);
+}
+
+/* Keep explicit status colors for order states */
+.status-pending { color: #ffc107; }
+.status-processing { color: #17a2b8; }
+.status-shipped { color: var(--purple-500); }
+.status-delivered { color: #28a745; }
+.status-cancelled { color: #dc3545; }
+
+/* ============================================
+   ALERT STYLES
+   ============================================ */
+.alert {
+  border: none;
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.2) !important;
+  border-color: rgba(220, 53, 69, 0.3) !important;
+  color: #ff6b7a !important;
+}
+
+.alert-success {
+  background-color: rgba(40, 167, 69, 0.2) !important;
+  border-color: rgba(40, 167, 69, 0.3) !important;
+  color: #6cff8d !important;
+}
+
+.alert-info {
+  background-color: rgba(102, 0, 130, 0.2) !important;
+  border-color: rgba(102, 0, 130, 0.3) !important;
+  color: #b366ff !important;
+}
+
+.alert-warning {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  border-color: rgba(255, 193, 7, 0.3) !important;
+  color: #ffd54f !important;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-800) 50%, var(--purple-700) 100%);
+  color: white;
+  padding: 80px 0;
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+/* ============================================
+   SIDEBAR STYLING
+   ============================================ */
+.sidebar,
+.admin-sidebar {
+  min-height: calc(100vh - 56px);
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link,
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0.75rem 1rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.admin-sidebar .nav-link:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link.active,
+.admin-sidebar .nav-link.active {
+  color: var(--purple-500);
+  background-color: rgba(102, 0, 130, 0.2);
+  border-left-color: var(--purple-500);
+}
+
+.sidebar-header {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   BREADCRUMB STYLING
+   ============================================ */
+.breadcrumb {
+  background: transparent;
+}
+
+.breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+  color: white;
+}
+
+.breadcrumb-item.active {
+  color: white;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   FOOTER STYLING
+   ============================================ */
+footer.bg-dark {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   SECTION BACKGROUNDS
+   ============================================ */
+.bg-light {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ============================================
+   ORDER STATUS COLORS
+   ============================================ */
+/* (Defined above in Icon/Text overrides too; keep here for compatibility) */
+.status-pending { color: #ffc107; }
+.status-processing { color: #17a2b8; }
+.status-shipped { color: var(--purple-500); }
+.status-delivered { color: #28a745; }
+.status-cancelled { color: #dc3545; }
+
+/* ============================================
+   DASHBOARD STYLES
+   ============================================ */
+.dashboard-card {
+  border-left: 4px solid;
+}
+
+.dashboard-card .card-body {
+  padding: 1.5rem;
+}
+
+/* ============================================
+   CART STYLES
+   ============================================ */
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* ============================================
+   INPUT GROUP STYLING
+   ============================================ */
+.input-group-text {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+/* ============================================
+   MODAL STYLING
+   ============================================ */
+.modal-content {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px);
+  }
+  50% {
+    transform: translateY(-5px) translateX(-3px);
+  }
+  75% {
+    transform: translateY(-15px) translateX(2px);
+  }
+}
+
+/* ============================================
+   GLOBAL TRANSITIONS
+   ============================================ */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .glass-card,
+  .card {
+    margin: 0.25rem;
+    padding: 1rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    font-size: 0.875rem;
+    padding: 0.625rem 0.75rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Touch targets */
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  input, select, textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+}
+
+/* Extra small devices (320px and below) */
+@media (max-width: 320px) {
+  .card {
+    margin: 0;
+    padding: 0.75rem;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+  }
+}
+
+/* Small mobile devices (375px and below) */
+@media (max-width: 375px) {
+  .card {
+    margin: 0;
+    padding: 0.75rem;
+  }
+}
+
+/* Small screens (480px and below) */
+@media (max-width: 480px) {
+  .card {
+    margin: 0;
+    padding: 0.75rem;
+  }
+  
+  button, a, input, select, textarea {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .card {
+    margin: 0 1rem;
+  }
+}
+
+/* Large screens (1024px+) */
+@media (min-width: 1024px) {
+  .card {
+    margin: 0;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button:active, a:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
